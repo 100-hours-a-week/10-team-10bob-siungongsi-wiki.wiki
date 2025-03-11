@@ -1,1 +1,2 @@
-Welcome to the 10-team-10bob-siungongsi-wiki wiki!
+## siungongsi
+프로젝트 기간 : 2025.02.17 -
