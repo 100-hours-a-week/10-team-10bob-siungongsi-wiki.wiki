@@ -289,7 +289,7 @@ Operational description
  
 | name | type | description | required |
 | :---: | :---: | :---: | :---: |
-| Authorization | String | 카카오 엑세스 토큰 | **✅ Required** |
+| Authorization | String | JWT 토큰 | **✅ Required** |
 
 #### **Response**
 
@@ -303,7 +303,7 @@ Operational description
 }
 ```
 
-</details> <details markdown="1"> <summary>❌ 400 Bad Request : 잘못된 토큰 넣을 경우 </summary>
+</details> <details markdown="1"> <summary>❌ 400 Bad Request : 잘못된 토큰 넣을 경우(필터) </summary>
 
 ```json
 {
@@ -319,7 +319,14 @@ Operational description
 }
 ```
 
-</details> <details markdown="1"> <summary>❌ 401 Unauthorized : 인증 실패</summary>
+```json
+{
+  "code": 2411,
+  "message": "access_token_unsupported"
+}
+```
+
+</details> <details markdown="1"> <summary>❌ 401 Unauthorized : 인증 실패(필터)</summary>
 
 ```json
 {
@@ -342,38 +349,147 @@ Operational description
 }
 ```
 
-</details> <details markdown="1"> <summary>❌ 403 Forbidden : 필수 약관을 동의 안 한 경우 </summary>
+</details> <details markdown="1"> <summary>❌ 404 Not_Found : 유저를 찾을 수 없는 경우 </summary>
 
 ```json
 {
-  "code": 2407,
-  "message": "required_terms_not_agreed"
+  "code": 2402,
+  "message": "user_not_found"
 }
 ```
 
-</details> <details markdown="1"> <summary>❌ 404 Not_Found : 약관을 찾을 수 없는 경우 </summary>
+</details> <details markdown="1"> <summary>❌ 500 Internal Server Error : 서버 내부 오류</summary>
 
 ```json
 {
-  "code": 2405,
-  "message": "terms_id_not_found"
+  "code": 1500,
+  "message": "internal_server_error"
 }
 ```
 
+</details> </details> <br> 
 
-</details> <details markdown="1"> <summary>❌ 409 Conflict : 유저가 이미 존재할 경우, 유저의 약관 동의 내역이 이미 존재할 경우 </summary>
+
+ ### **NOTIFICATIONS: 알림 추가**
+> ![](https://img.shields.io/static/v1?label=&message=POST&color=brightgreen) <br>
+> `/v1/notifications`
+
+<details markdown="1">
+<summary>detail</summary>
+
+#### **Parameters**
+ 
+##### Headers
+ 
+| name | type | description | required |
+| :---: | :---: | :---: | :---: |
+| Authorization | String | JWT 토큰 | **✅ Required** |
+
+#### **Response**
+
+  <details markdown="1"> <summary>✅ 201 Created : 성공적으로 알림 추가를 한 경우</summary>
+
+  ```json
+{
+  "code": 5201,
+  "message": "notification_subscription_success"
+}
+```
+
+</details> <details markdown="1"> <summary>❌ 400 Bad Request : 잘못된 토큰 넣을 경우(필터) </summary>
 
 ```json
 {
   "code": 2409,
-  "message": "user_already_exists"
+  "message": "access_token_missing"
 }
 ```
 
 ```json
 {
-  "code": 2406,
-  "message": "user_agreed_terms_id_already_exists"
+  "code": 2410,
+  "message": "access_token_malformed"
+}
+```
+
+```json
+{
+  "code": 2411,
+  "message": "access_token_unsupported"
+}
+```
+
+
+</details> <details markdown="1"> <summary>❌ 400 Bad Request : 잘못된 값을 넣을 경우 </summary>
+
+```json
+{
+  "code": 5401,
+  "message": "invalid_company_id"
+}
+```
+
+```json
+{
+  "code": 700,
+  "message": "api_bad_request"
+}
+```
+
+</details> <details markdown="1"> <summary>❌ 401 Unauthorized : 인증 실패(필터)</summary>
+
+```json
+{
+  "code": 2400,
+  "message": "required_authorization"
+}
+```
+
+```json
+{
+  "code": 2408,
+  "message": "access_token_expired"
+}
+```
+
+```json
+{
+  "code": 2412,
+  "message": "access_token_invalid_signature"
+}
+```
+
+</details> <details markdown="1"> <summary>❌ 404 Not_Found : 유저를 찾을 수 없는 경우 </summary>
+
+```json
+{
+  "code": 2402,
+  "message": "user_not_found"
+}
+```
+
+</details> <details markdown="1"> <summary>❌ 409 Conflict : 이미 알림이 존재 할 경우, 알림 미허용 한 경우 </summary>
+
+```json
+{
+  "code": 5402,
+  "message": "notifications_already_exist"
+}
+```
+
+```json
+{
+  "code": 5403,
+  "message": "required_notification_status"
+}
+```
+
+</details> <details markdown="1"> <summary>❌ 429 Too_Many_Requests : 최대 알림 기업 개수를 초과할 경우  </summary>
+
+```json
+{
+  "code": 5405,
+  "message": "maximum_number_of_notifications_exceeded"
 }
 ```
 
@@ -388,6 +504,217 @@ Operational description
 
 </details> </details> <br> 
  
+
+ ### **NOTIFICATIONS: 알림 제거**
+> ![](https://img.shields.io/static/v1?label=&message=DELETE&color=red) <br>
+> `/v1/notifications/{companyId}`
+
+<details markdown="1">
+<summary>detail</summary>
+
+#### **Parameters**
+ 
+##### Headers
+ 
+| name | type | description | required |
+| :---: | :---: | :---: | :---: |
+| Authorization | String | JWT 토큰 | **✅ Required** |
+
+#### **Response**
+
+  <details markdown="1"> <summary>✅ 200 OK : 성공적으로 알림 제거를 한 경우</summary>
+
+  ```json
+{
+  "code": 5202,
+  "message": "unsubscribe_notification_success"
+}
+```
+
+</details> <details markdown="1"> <summary>❌ 400 Bad Request : 잘못된 토큰 넣을 경우(필터) </summary>
+
+```json
+{
+  "code": 2409,
+  "message": "access_token_missing"
+}
+```
+
+```json
+{
+  "code": 2410,
+  "message": "access_token_malformed"
+}
+```
+
+```json
+{
+  "code": 2411,
+  "message": "access_token_unsupported"
+}
+```
+
+
+</details> <details markdown="1"> <summary>❌ 400 Bad Request : 잘못된 값을 넣을 경우 </summary>
+
+```json
+{
+  "code": 5401,
+  "message": "invalid_company_id"
+}
+```
+
+</details> <details markdown="1"> <summary>❌ 401 Unauthorized : 인증 실패(필터)</summary>
+
+```json
+{
+  "code": 2400,
+  "message": "required_authorization"
+}
+```
+
+```json
+{
+  "code": 2408,
+  "message": "access_token_expired"
+}
+```
+
+```json
+{
+  "code": 2412,
+  "message": "access_token_invalid_signature"
+}
+```
+
+</details> <details markdown="1"> <summary>❌ 404 Not_Found : 알림 및 유저를 찾을 수 없는 경우 </summary>
+
+```json
+{
+  "code": 5404,
+  "message": "notification_not_found"
+}
+```
+
+```json
+{
+  "code": 5407,
+  "message": "user_not_found"
+}
+```
+
+</details> <details markdown="1"> <summary>❌ 409 Conflict : 알림 미허용 한 경우 </summary>
+
+```json
+{
+  "code": 5403,
+  "message": "required_notification_status"
+}
+```
+
+</details> <details markdown="1"> <summary>❌ 500 Internal Server Error : 서버 내부 오류</summary>
+
+```json
+{
+  "code": 1500,
+  "message": "internal_server_error"
+}
+```
+
+</details> </details> <br> 
+
+
+ ### **NOTIFICATIONS: 추천 알림 기업**
+> ![](https://img.shields.io/static/v1?label=&message=GET&color=blue) <br>
+> `/v1/notifications/recommended-companies`
+
+<details markdown="1">
+<summary>detail</summary>
+
+#### **Parameters**
+ 
+##### Headers
+ 
+| name | type | description | required |
+| :---: | :---: | :---: | :---: |
+| Authorization | String | JWT 토큰 | **✅ Required** |
+
+#### **Response**
+
+  <details markdown="1"> <summary>✅ 200 Ok : 성공적으로 추천 알림 기업을 불러 온 경우</summary>
+
+  ```json
+{
+  "code": 5200,
+  "message": "get_recommended_company_success"
+}
+```
+
+</details> <details markdown="1"> <summary>❌ 400 Bad Request : 잘못된 토큰 넣을 경우(필터) </summary>
+
+```json
+{
+  "code": 2409,
+  "message": "access_token_missing"
+}
+```
+
+```json
+{
+  "code": 2410,
+  "message": "access_token_malformed"
+}
+```
+
+```json
+{
+  "code": 2411,
+  "message": "access_token_unsupported"
+}
+```
+
+</details> <details markdown="1"> <summary>❌ 401 Unauthorized : 인증 실패(필터)</summary>
+
+```json
+{
+  "code": 2400,
+  "message": "required_authorization"
+}
+```
+
+```json
+{
+  "code": 2408,
+  "message": "access_token_expired"
+}
+```
+
+```json
+{
+  "code": 2412,
+  "message": "access_token_invalid_signature"
+}
+```
+
+</details> <details markdown="1"> <summary>❌ 404 Not_Found : 유저를 찾을 수 없는 경우 </summary>
+
+```json
+{
+  "code": 5407,
+  "message": "user_not_found"
+}
+```
+
+</details> <details markdown="1"> <summary>❌ 500 Internal Server Error : 서버 내부 오류</summary>
+
+```json
+{
+  "code": 5500,
+  "message": "internal_server_error"
+}
+```
+
+</details> </details> <br> 
  
  
  
