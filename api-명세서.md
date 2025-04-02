@@ -69,46 +69,324 @@ Operational description
  
  
  
- 
- 
-### 예제: 로그인
- 
+ ### **AUTH: 로그인**
 > ![](https://img.shields.io/static/v1?label=&message=POST&color=brightgreen) <br>
-> code.seholee.com:8082/**auth/login**
- 
+> `/v1/auth/login`
+
 <details markdown="1">
 <summary>detail</summary>
+
+#### **Parameters**
  
-#### Parameters
+##### Headers
  
+| name | type | description | required |
+| :---: | :---: | :---: | :---: |
+| Authorization | String | 카카오 엑세스 토큰 | **✅ Required** |
+
+#### **Response**
+
+  <details markdown="1">
+  <summary>✅ 200 OK : 성공적으로 로그인 된 경우</summary>
+
+  ```json
+{
+  "code": 2202,
+  "message": "login_success",
+  "data": {
+    "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTEs..",
+    "isUser": true
+  }
+}
+```
+
+  ```json
+{
+  "code": 2202,
+  "message": "login_success",
+  "data": {
+    "accessToken": null,
+    "isUser": false
+  }
+}
+```
+
+</details> <details markdown="1"> <summary>❌ 401 Unauthorized : 인증 실패</summary>
+
+```json
+{
+  "code": 2401,
+  "message": "kakao_access_token_expired"
+}
+```
+
+</details> <details markdown="1"> <summary>❌ 500 Internal Server Error : 서버 내부 오류</summary>
+
+```json
+{
+  "code": 1500,
+  "message": "internal_server_error"
+}
+```
+
+</details> </details> <br> 
+ 
+
+ 
+ ### **AUTH: 회원가입**
+> ![](https://img.shields.io/static/v1?label=&message=POST&color=brightgreen) <br>
+> `/v1/auth/register`
+
+<details markdown="1">
+<summary>detail</summary>
+
+#### **Parameters**
+ 
+##### Headers
+ 
+| name | type | description | required |
+| :---: | :---: | :---: | :---: |
+| Authorization | String | 카카오 엑세스 토큰 | **✅ Required** |
+
 ##### Body
  
 | name | type | description | required |
 | :---: | :---: | :---: | :---: |
-| uid | string | 로그인 할 사용자의 아이디 | **Required** |
-| password | string | 로그인 할 사용자의 비밀번호 | **Required** |
- 
-#### Response
- 
+| agreedTermIds | List<Long> | 동의한 약관 ID 내역 | **✅ Required** |
+
+#### **Response**
+
   <details markdown="1">
-  <summary>200 Ok : 성공적으로 로그인 된 경우</summary>
-  
-  ```
-  {
-    "data" : {
-      "expiresIn": 3600,
-       "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTEs..."
-    },
-    "message" : "login"
+  <summary>✅ 201 Created : 성공적으로 회원가입 된 경우</summary>
+
+  ```json
+{
+  "code": 2203,
+  "message": "register_success",
+  "data": {
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTEs.."
   }
-  ```
-  </details>
+}
+```
+
+</details> <details markdown="1"> <summary>❌ 401 Unauthorized : 인증 실패</summary>
+
+```json
+{
+  "code": 2401,
+  "message": "kakao_access_token_expired"
+}
+```
+
+</details> <details markdown="1"> <summary>❌ 403 Forbidden : 필수 약관을 동의 안 한 경우 </summary>
+
+```json
+{
+  "code": 2407,
+  "message": "required_terms_not_agreed"
+}
+```
+
+</details> <details markdown="1"> <summary>❌ 404 Not_Found : 약관을 찾을 수 없는 경우 </summary>
+
+```json
+{
+  "code": 2405,
+  "message": "terms_id_not_found"
+}
+```
+
+
+</details> <details markdown="1"> <summary>❌ 409 Conflict : 유저가 이미 존재할 경우, 유저의 약관 동의 내역이 이미 존재할 경우 </summary>
+
+```json
+{
+  "code": 2409,
+  "message": "user_already_exists"
+}
+```
+
+```json
+{
+  "code": 2406,
+  "message": "user_agreed_terms_id_already_exists"
+}
+```
+
+</details> <details markdown="1"> <summary>❌ 500 Internal Server Error : 서버 내부 오류</summary>
+
+```json
+{
+  "code": 1500,
+  "message": "internal_server_error"
+}
+```
+
+</details> </details> <br> 
+
+ ### **AUTH: 약관 동의 불러오기**
+> ![](https://img.shields.io/static/v1?label=&message=GET&color=blue) <br>
+> `/v1/auth/terms`
+
+<details markdown="1">
+<summary>detail</summary>
+
+#### **Response**
+
+  <details markdown="1">
+  <summary>✅ 200 OK : 성공적으로 약관 동의를 불러 온 경우</summary>
+
+  ```json
+{
+  "code": 2201,
+  "message": "get_terms_success",
+  "data": [
+    {
+      "termsId": 1,
+      "termsTitle": "서비스 이용약관 (필수)",
+      "termsContent": "서비스 이용약관\n\n최종 업데이트: 2025-03-13\n\n본 약관은 시운공..."
+    },
+    {
+      "termsId": 2,
+      "termsTitle": "개인정보 이용약관 (필수)",
+      "termsContent": "개인정보 처리방침\n\n최종 업데이트: 2025-03-13\n\n시운..."
+    }
+  ]
+}
+```
+
+</details> <details markdown="1"> <summary>❌ 404 Not_Found : 약관이 없을 경우 </summary>
+
+```json
+{
+  "code": 2403,
+  "message": "terms_not_found"
+}
+```
+
+</details> <details markdown="1"> <summary>❌ 500 Internal Server Error : 서버 내부 오류</summary>
+
+```json
+{
+  "code": 1500,
+  "message": "internal_server_error"
+}
+```
+
+</details> </details> <br> 
+
+
+ ### **AUTH: 회원탈퇴**
+> ![](https://img.shields.io/static/v1?label=&message=DELETE&color=red) <br>
+> `/v1/auth/withdraw`
+
+<details markdown="1">
+<summary>detail</summary>
+
+#### **Parameters**
  
-이외의 에러코드 작성 바람
-</details>
-<br>
+##### Headers
  
- 
+| name | type | description | required |
+| :---: | :---: | :---: | :---: |
+| Authorization | String | 카카오 엑세스 토큰 | **✅ Required** |
+
+#### **Response**
+
+  <details markdown="1">
+  <summary>✅ 200 OK : 성공적으로 회원탈퇴 된 경우</summary>
+
+  ```json
+{
+  "code": 2200,
+  "message": "withdraw_user_success"
+}
+```
+
+</details> <details markdown="1"> <summary>❌ 400 Bad Request : 잘못된 토큰 넣을 경우 </summary>
+
+```json
+{
+  "code": 2409,
+  "message": "access_token_missing"
+}
+```
+
+```json
+{
+  "code": 2410,
+  "message": "access_token_malformed"
+}
+```
+
+</details> <details markdown="1"> <summary>❌ 401 Unauthorized : 인증 실패</summary>
+
+```json
+{
+  "code": 2400,
+  "message": "required_authorization"
+}
+```
+
+```json
+{
+  "code": 2408,
+  "message": "access_token_expired"
+}
+```
+
+```json
+{
+  "code": 2412,
+  "message": "access_token_invalid_signature"
+}
+```
+
+</details> <details markdown="1"> <summary>❌ 403 Forbidden : 필수 약관을 동의 안 한 경우 </summary>
+
+```json
+{
+  "code": 2407,
+  "message": "required_terms_not_agreed"
+}
+```
+
+</details> <details markdown="1"> <summary>❌ 404 Not_Found : 약관을 찾을 수 없는 경우 </summary>
+
+```json
+{
+  "code": 2405,
+  "message": "terms_id_not_found"
+}
+```
+
+
+</details> <details markdown="1"> <summary>❌ 409 Conflict : 유저가 이미 존재할 경우, 유저의 약관 동의 내역이 이미 존재할 경우 </summary>
+
+```json
+{
+  "code": 2409,
+  "message": "user_already_exists"
+}
+```
+
+```json
+{
+  "code": 2406,
+  "message": "user_agreed_terms_id_already_exists"
+}
+```
+
+</details> <details markdown="1"> <summary>❌ 500 Internal Server Error : 서버 내부 오류</summary>
+
+```json
+{
+  "code": 1500,
+  "message": "internal_server_error"
+}
+```
+
+</details> </details> <br> 
  
  
  
