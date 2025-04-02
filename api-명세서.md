@@ -131,8 +131,6 @@ Operational description
 
 </details> </details> <br> 
  
-
- 
  ### **AUTH: 회원가입**
 > ![](https://img.shields.io/static/v1?label=&message=POST&color=brightgreen) <br>
 > `/v1/auth/register`
@@ -274,7 +272,6 @@ Operational description
 ```
 
 </details> </details> <br> 
-
 
  ### **AUTH: 회원탈퇴**
 > ![](https://img.shields.io/static/v1?label=&message=DELETE&color=red) <br>
