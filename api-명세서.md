@@ -367,6 +367,80 @@ Operational description
 </details> </details> <br> 
 
 
+ ### **COMPANIES: 기업 검색**
+> ![](https://img.shields.io/static/v1?label=&message=GET&color=blue) <br>
+> `/v1/companies/name?keyword={keyword}`
+
+<details markdown="1">
+<summary>detail</summary>
+
+#### **Parameters**
+ 
+##### Param
+ 
+| name | type | description | required |
+| :---: | :---: | :---: | :---: |
+| keyword | String | 키워드 | **✅ Required** |
+
+#### **Response**
+
+  <details markdown="1">
+  <summary>✅ 200 OK : 성공적으로 기업을 불러 온 경우</summary>
+
+  ```json
+{
+  "code": 4200,
+  "message": "get_company_name_list_success",
+  "data": {
+    "companyNameListSize": 5,
+    "companyNameList": [
+      {
+        "companyId": 4,
+        "companyName": "삼성SDI"
+      },
+      {
+        "companyId": 5,
+        "companyName": "삼성전기"
+      },
+      {
+        "companyId": 19,
+        "companyName": "삼성물산"
+      },
+      {
+        "companyId": 20,
+        "companyName": "삼성화재해상보험"
+      },
+      {
+        "companyId": 21,
+        "companyName": "신한지주"
+      }
+    ]
+  }
+}
+```
+
+</details> <details markdown="1"> <summary>❌ 400 Bad Request : 키워드 길이가 잘못 된 경우 </summary>
+
+```json
+{
+  "code": 4400,
+  "message": "invalid_keyword_length"
+}
+```
+
+</details> <details markdown="1"> <summary>❌ 500 Internal Server Error : 서버 내부 오류</summary>
+
+```json
+{
+  "code": 1500,
+  "message": "internal_server_error"
+}
+```
+
+</details> </details> <br> 
+
+
+
  ### **NOTIFICATIONS: 알림 추가**
 > ![](https://img.shields.io/static/v1?label=&message=POST&color=brightgreen) <br>
 > `/v1/notifications`
