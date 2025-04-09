@@ -367,6 +367,279 @@ Operational description
 </details> </details> <br> 
 
 
+### 📘 공시 목록 조회
+
+> ![](https://img.shields.io/static/v1?label=&message=GET&color=blue)  
+> `/v1/gongsi`
+
+<details markdown="1">
+<summary>detail</summary>
+
+#### Query Parameters
+
+| name       | type     | description                | required |
+|------------|----------|----------------------------|----------|
+| companyId  | Integer  | 조회 대상 회사 ID          | 선택     |
+| sort       | String   | 정렬 기준 (latest/views)   | 선택     |
+| content    | Boolean  | 내용 포함 여부             | 선택     |
+| page       | Integer  | 페이지 번호 (1~1000)       | 선택     |
+| size       | Integer  | 페이지 크기 (1~100)        | 선택     |
+| startDate  | String   | 조회 시작일 (yyyy-MM-dd)   | 선택     |
+| endDate    | String   | 조회 종료일 (yyyy-MM-dd)   | 선택     |
+
+#### Response
+
+<details markdown="1">
+<summary>✅ 200 OK</summary>
+
+```json
+{
+  "code": 1200,
+  "message": "get_gongsi_list_success",
+  "data": {
+    "gongsiList": [
+      {
+        "gongsiId": 1,
+        "gongsiTitle": "삼성 모든 계약서 야외구...",
+        "companyName": "삼성전자",
+        "publishedDatetime": "25.03.12 16:04",
+        "content": "느아아아 나는 배고프다"
+      },
+      {
+        "gongsiId": 2,
+        "gongsiTitle": "삼성 모든 계약서 야외구...1",
+        "companyName": "삼성전자2",
+        "publishedDatetime": "25.03.12 18:04",
+        "content": "느아아아 나는 배고프다"
+      }
+    ],
+    "gongsiListSize": 2,
+    "pagination": {
+      "currentPage": 1,
+      "totalPages": 3,
+      "totalResults": 25
+    }
+  }
+}
+```
+</details>
+
+<details markdown="1">
+<summary>❌ 400 Bad Request</summary>
+
+```json
+{ "code": 1400, "message": "invalid_sort_type" }
+{ "code": 1401, "message": "invalid_company_id" }
+{ "code": 1402, "message": "invalid_date_pair" }
+```
+</details>
+
+<details markdown="1">
+<summary>❌ 404 Not Found</summary>
+
+```json
+{ "code": 1403, "message": "gongsi_not_found" }
+{ "code": 1404, "message": "company_not_found" }
+```
+</details>
+
+<details markdown="1">
+<summary>❌ 500 Internal Server Error</summary>
+
+```json
+{ "code": 1500, "message": "internal_server_error" }
+```
+</details>
+
+</details>
+
+
+### 📘 공시 상세 조회
+
+> ![](https://img.shields.io/static/v1?label=&message=GET&color=blue)  
+> `/v1/gongsi/{gongsiId}`
+
+<details markdown="1">
+<summary>detail</summary>
+
+#### Path Variable
+
+| name     | type     | description         | required |
+|----------|----------|---------------------|----------|
+| gongsiId | Integer  | 공시 ID             | ✅ 필수  |
+
+#### Response
+
+<details markdown="1">
+<summary>✅ 200 OK</summary>
+
+```json
+{
+  "code": 1201,
+  "message": "get_detail_gongsi_success",
+  "data": {
+    "gongsi": {
+      "id": 101,
+      "title": "삼성전자, 새로운 반도체 기술 발표",
+      "date": "25.02.25 16:04",
+      "viewCount": 1200,
+      "content": "삼성전자가 새로운 반도체 기술을 공개하며...",
+      "originalUrl": "https://hellothere.xxx"
+    },
+    "company": {
+      "id": 1,
+      "name": "삼성전자",
+      "prdyCtrl": 2.43,
+      "isSubscribed": false
+    }
+  }
+}
+```
+</details>
+
+<details markdown="1">
+<summary>❌ 400 Bad Request</summary>
+
+```json
+{ "code": 1405, "message": "invalid_gongsi_id" }
+```
+</details>
+
+<details markdown="1">
+<summary>❌ 404 Not Found</summary>
+
+```json
+{ "code": 1403, "message": "gongsi_not_found" }
+```
+</details>
+
+<details markdown="1">
+<summary>❌ 500 Internal Server Error</summary>
+
+```json
+{ "code": 1500, "message": "internal_server_error" }
+```
+</details>
+
+</details>
+
+### 📘 알림 허용 여부 조회
+
+> ![](https://img.shields.io/static/v1?label=&message=GET&color=blue)  
+> `/v1/users/notification-status`
+
+<details markdown="1">
+<summary>detail</summary>
+
+#### Headers
+
+| name          | type   | description  | required |
+|---------------|--------|--------------|----------|
+| Authorization | String | JWT 토큰     | ✅ 필수  |
+
+#### Response
+
+<details markdown="1">
+<summary>✅ 200 OK</summary>
+
+```json
+{
+  "code": 3200,
+  "message": "get_notification_status",
+  "data": {
+    "userId": 1,
+    "notificationFlag": true
+  }
+}
+```
+</details>
+
+<details markdown="1">
+<summary>❌ 401 Unauthorized</summary>
+
+```json
+{ "code": 3400, "message": "required_authorization" }
+```
+</details>
+
+<details markdown="1">
+<summary>❌ 500 Internal Server Error</summary>
+
+```json
+{ "code": 3500, "message": "internal_server_error" }
+```
+</details>
+
+</details>
+
+
+
+### 📘 알림 허용 상태 변경
+
+> ![](https://img.shields.io/static/v1?label=&message=PATCH&color=orange)  
+> `/v1/users/notification-status`
+
+<details markdown="1">
+<summary>detail</summary>
+
+#### Body
+
+```json
+{
+  "notificationFlag": false
+}
+```
+
+#### Headers
+
+| name          | type   | description  | required |
+|---------------|--------|--------------|----------|
+| Authorization | String | JWT 토큰     | ✅ 필수  |
+
+#### Response
+
+<details markdown="1">
+<summary>✅ 200 OK</summary>
+
+```json
+{
+  "code": 3201,
+  "message": "update_notification_status_success",
+  "data": {
+    "userId": 1,
+    "notificationFlag": true
+  }
+}
+```
+</details>
+
+<details markdown="1">
+<summary>❌ 400 Bad Request</summary>
+
+```json
+{ "code": 3401, "message": "notification_status_already_exist" }
+{ "code": 3402, "message": "invalid_request_data" }
+```
+</details>
+
+<details markdown="1">
+<summary>❌ 401 Unauthorized</summary>
+
+```json
+{ "code": 3400, "message": "required_authorization" }
+```
+</details>
+
+<details markdown="1">
+<summary>❌ 500 Internal Server Error</summary>
+
+```json
+{ "code": 3500, "message": "internal_server_error" }
+```
+</details>
+
+</details>
+
  ### **COMPANIES: 기업 검색**
 > ![](https://img.shields.io/static/v1?label=&message=GET&color=blue) <br>
 > `/v1/companies/name?keyword={keyword}`
